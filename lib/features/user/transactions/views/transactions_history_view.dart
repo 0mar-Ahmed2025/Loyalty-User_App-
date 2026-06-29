@@ -1,7 +1,6 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:user_app/core/shared_widgets/animated_entrance.dart';
 import 'package:intl/intl.dart';
 import 'package:user_app/features/user/transactions/cubits/points/get_points_cubit.dart';
 import 'package:user_app/features/user/transactions/cubits/points/get_points_state.dart';
@@ -50,7 +49,10 @@ class TransactionHistoryScreen extends StatelessWidget {
               }
               return Column(
                 children: [
-                  PointsSummaryCard(transactions: state.transactions),
+                  AnimatedEntrance(
+                    index: 0,
+                    child: PointsSummaryCard(transactions: state.transactions),
+                  ),
                   Expanded(
                     child: TransactionListView(
                       transactions: state.transactions,
@@ -158,7 +160,10 @@ class TransactionListView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 24),
       itemCount: transactions.length,
       itemBuilder: (context, index) {
-        return TransactionItemCard(transaction: transactions[index]);
+        return AnimatedEntrance(
+          index: index + 1,
+          child: TransactionItemCard(transaction: transactions[index]),
+        );
       },
     );
   }

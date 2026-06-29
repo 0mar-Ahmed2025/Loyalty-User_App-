@@ -1,7 +1,7 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:user_app/core/shared_widgets/animated_entrance.dart';
+import 'package:user_app/core/shared_widgets/animated_pressable.dart';
 import 'package:intl/intl.dart';
 import 'package:user_app/features/user/booking/cubits/get_all_bookings/get_bookings_cubit.dart';
 import 'package:user_app/features/user/booking/cubits/get_all_bookings/get_bookings_state.dart';
@@ -66,7 +66,10 @@ class BookingsListView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       itemCount: bookings.length,
       itemBuilder: (context, index) {
-        return BookingCard(booking: bookings[index]);
+        return AnimatedEntrance(
+          index: index,
+          child: BookingCard(booking: bookings[index]),
+        );
       },
     );
   }
@@ -79,7 +82,7 @@ class BookingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return AnimatedPressable(
       onTap: () {
         Navigator.push(
           context,

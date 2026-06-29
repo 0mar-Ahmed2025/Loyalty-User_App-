@@ -1,8 +1,7 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:user_app/core/shared_widgets/animated_entrance.dart';
 import 'package:user_app/core/helper/app_navigator.dart';
 import 'package:user_app/features/user/booking/cubits/cancel_booking/cancel_booking_cubit.dart';
 import 'package:user_app/features/user/booking/cubits/cancel_booking/cancel_booking_state.dart';
@@ -79,11 +78,20 @@ class BookingDetailsView extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        BookingDetailHeader(booking: booking),
+                        AnimatedEntrance(
+                          index: 1,
+                          child: BookingDetailHeader(booking: booking),
+                        ),
                         const SizedBox(height: 24),
-                        BookingInfoSection(booking: booking),
+                        AnimatedEntrance(
+                          index: 2,
+                          child: BookingInfoSection(booking: booking),
+                        ),
                         const SizedBox(height: 24),
-                        PriceBreakdownSection(booking: booking),
+                        AnimatedEntrance(
+                          index: 3,
+                          child: PriceBreakdownSection(booking: booking),
+                        ),
                       ],
                     ),
                   ),

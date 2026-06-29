@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:user_app/core/shared_widgets/animated_pressable.dart';
 import 'package:user_app/features/user/products/data/model/product_model.dart';
 import 'package:user_app/features/user/products/views/product_details_view.dart';
 
@@ -9,7 +10,7 @@ class ProductItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return AnimatedPressable(
       onTap: () {
         Navigator.push(
           context,
@@ -31,34 +32,37 @@ class ProductItem extends StatelessWidget {
                   borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(16),
                   ),
-                  child: product.image != null && product.image!.isNotEmpty
-                      ? Image.network(
-                          product.image!,
-                          width: double.infinity,
-                          height: 160,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              Container(
-                                width: double.infinity,
-                                height: 160,
-                                color: Colors.grey[300],
-                                child: const Icon(
-                                  Icons.flight_takeoff,
-                                  size: 48,
-                                  color: Colors.grey,
+                  child: Hero(
+                    tag: 'product-image-${product.id}',
+                    child: product.image != null && product.image!.isNotEmpty
+                        ? Image.network(
+                            product.image!,
+                            width: double.infinity,
+                            height: 160,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                Container(
+                                  width: double.infinity,
+                                  height: 160,
+                                  color: Colors.grey[300],
+                                  child: const Icon(
+                                    Icons.flight_takeoff,
+                                    size: 48,
+                                    color: Colors.grey,
+                                  ),
                                 ),
-                              ),
-                        )
-                      : Container(
-                          width: double.infinity,
-                          height: 160,
-                          color: Colors.grey[200],
-                          child: const Icon(
-                            Icons.image,
-                            size: 48,
-                            color: Colors.grey,
+                          )
+                        : Container(
+                            width: double.infinity,
+                            height: 160,
+                            color: Colors.grey[200],
+                            child: const Icon(
+                              Icons.image,
+                              size: 48,
+                              color: Colors.grey,
+                            ),
                           ),
-                        ),
+                  ),
                 ),
 
                 Positioned(

@@ -1,7 +1,6 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:user_app/core/shared_widgets/animated_entrance.dart';
 import 'package:user_app/core/helper/app_navigator.dart';
 import 'package:user_app/core/helper/app_pop_up.dart';
 import 'package:user_app/features/auth/login/data/model/user_model.dart';
@@ -68,25 +67,61 @@ class BookingConfirmationScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SectionTitle(title: 'Passenger Information'),
-                  const SizedBox(height: 10),
-                  UserInfoCard(user: user),
+                  const AnimatedEntrance(
+                    index: 1,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SectionTitle(title: 'Passenger Information'),
+                        SizedBox(height: 10),
+                      ],
+                    ),
+                  ),
+                  AnimatedEntrance(
+                    index: 2,
+                    child: UserInfoCard(user: user),
+                  ),
                   const SizedBox(height: 24),
-                  const SectionTitle(title: 'Trip Details'),
-                  const SizedBox(height: 10),
-                  ProductSummaryCard(product: product),
+                  const AnimatedEntrance(
+                    index: 3,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SectionTitle(title: 'Trip Details'),
+                        SizedBox(height: 10),
+                      ],
+                    ),
+                  ),
+                  AnimatedEntrance(
+                    index: 4,
+                    child: ProductSummaryCard(product: product),
+                  ),
                   const SizedBox(height: 24),
-                  const SectionTitle(title: 'Payment Summary'),
-                  const SizedBox(height: 10),
-                  PriceBreakdownCard(product: product),
+                  const AnimatedEntrance(
+                    index: 5,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SectionTitle(title: 'Payment Summary'),
+                        SizedBox(height: 10),
+                      ],
+                    ),
+                  ),
+                  AnimatedEntrance(
+                    index: 6,
+                    child: PriceBreakdownCard(product: product),
+                  ),
                   const SizedBox(height: 20),
-                  state is CreateBookingLoading
-                      ? Center(child: CircularProgressIndicator())
-                      : ConfirmBookingButton(
-                          onPressed: () {
-                            cubit.createBooking(productId: product.id!);
-                          },
-                        ),
+                  AnimatedEntrance(
+                    index: 7,
+                    child: state is CreateBookingLoading
+                        ? const Center(child: CircularProgressIndicator())
+                        : ConfirmBookingButton(
+                            onPressed: () {
+                              cubit.createBooking(productId: product.id!);
+                            },
+                          ),
+                  ),
                 ],
               ),
             );

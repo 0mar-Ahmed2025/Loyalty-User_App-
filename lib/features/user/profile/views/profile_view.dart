@@ -1,7 +1,7 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:user_app/core/shared_widgets/animated_entrance.dart';
+import 'package:user_app/core/shared_widgets/animated_pressable.dart';
 import 'package:user_app/features/auth/login/data/model/user_model.dart';
 import 'package:user_app/features/user/booking/views/bookings_view.dart';
 import 'package:user_app/features/user/profile/cubits/get_my_profile/get_my_profile_cubit.dart';
@@ -89,11 +89,20 @@ class ProfileScreen extends StatelessWidget {
                     child: Column(
                       children: [
                         const SizedBox(height: 20),
-                        ProfileHeaderSection(user: user),
+                        AnimatedEntrance(
+                          index: 1,
+                          child: ProfileHeaderSection(user: user),
+                        ),
                         const SizedBox(height: 24),
-                        ProfilePointsDashboard(user: user),
+                        AnimatedEntrance(
+                          index: 2,
+                          child: ProfilePointsDashboard(user: user),
+                        ),
                         const SizedBox(height: 24),
-                        const ProfileMenuSection(),
+                        AnimatedEntrance(
+                          index: 3,
+                          child: const ProfileMenuSection(),
+                        ),
                       ],
                     ),
                   ),
@@ -360,40 +369,42 @@ class ProfileMenuItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
+    return AnimatedPressable(
       onTap: onTap,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      leading: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: backgroundColor,
-          borderRadius: BorderRadius.circular(16),
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        leading: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: backgroundColor,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Icon(icon, color: iconColor, size: 24),
         ),
-        child: Icon(icon, color: iconColor, size: 24),
-      ),
-      title: Text(
-        title,
-        style: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.bold,
-          color: Color(0xff343a40),
-        ),
-      ),
-      subtitle: Padding(
-        padding: const EdgeInsets.only(top: 4),
-        child: Text(
-          subtitle,
+        title: Text(
+          title,
           style: const TextStyle(
-            fontSize: 12,
-            color: Color(0xffadb5bd),
-            fontWeight: FontWeight.w500,
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: Color(0xff343a40),
           ),
         ),
-      ),
-      trailing: const Icon(
-        Icons.arrow_forward_ios_rounded,
-        size: 16,
-        color: Color(0xffdee2e6),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(
+            subtitle,
+            style: const TextStyle(
+              fontSize: 12,
+              color: Color(0xffadb5bd),
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ),
+        trailing: const Icon(
+          Icons.arrow_forward_ios_rounded,
+          size: 16,
+          color: Color(0xffdee2e6),
+        ),
       ),
     );
   }

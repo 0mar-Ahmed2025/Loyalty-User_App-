@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:user_app/core/shared_widgets/animated_entrance.dart';
 import 'package:user_app/core/helper/app_pop_up.dart';
 import 'package:user_app/features/user/products/cubit/products_cubit.dart';
 import 'package:user_app/features/user/products/cubit/products_state.dart';
@@ -83,10 +84,14 @@ class ProductsView extends StatelessWidget {
             return RefreshIndicator(
               onRefresh: () => cubit.getAllProducts(),
               child: ListView.builder(
+                physics: BouncingScrollPhysics(),
                 padding: const EdgeInsets.all(16),
                 itemCount: cubit.products.length,
                 itemBuilder: (context, index) {
-                  return ProductItem(product: cubit.products[index]);
+                  return AnimatedEntrance(
+                    index: index,
+                    child: ProductItem(product: cubit.products[index]),
+                  );
                 },
               ),
             );
